@@ -48,7 +48,7 @@ python -m playwright install --with-deps chromium
 ```bash
 cd /home/dennis/SportBot
 cat > .env <<'ENV'
-MYSPORTS_GYM=all inclusive Fitness
+MYSPORTS_GYM=Verden
 MYSPORTS_LOCALE=de-DE
 MYSPORTS_TIMEZONE=Europe/Berlin
 

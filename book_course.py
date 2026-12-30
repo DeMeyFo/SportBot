@@ -33,7 +33,9 @@ LOGIN_URL = _studio_path("login-register")
 HOME_URL = _studio_path("course")
 COURSE_URL = _studio_path("course")
 
-GYM_NAME = os.getenv("MYSPORTS_GYM", "Ai Fitness Verden")
+# Suchbegriff fuer die Studio-Auswahl. Bewusst nur der Ort: das Studio wurde im
+# Portal von "Ai Fitness Verden" in "all inclusive Fitness Verden" umbenannt.
+GYM_NAME = os.getenv("MYSPORTS_GYM", "Verden")
 COURSE_NAME = os.getenv("MYSPORTS_COURSE", "Kraft-Ausdauer Training")
 EMAIL = os.getenv("MYSPORTS_EMAIL")
 PASSWORD = os.getenv("MYSPORTS_PASSWORD")
@@ -1827,8 +1829,8 @@ def run_booking_flow(page, course_name=None, weekday=None, slot_name=None, days_
         page.screenshot(path="aifitness_booking_too_early.png", full_page=True)
         raise RuntimeError(
             "⏳ Buchungsfenster noch nicht geöffnet. Das Portal gibt diesen Kurs erst zu "
-            "einem späteren Zeitpunkt frei (siehe Meldung auf der Seite, i. d. R. 6 Tage "
-            "vorher auf die Minute). Bot zum Freischaltzeitpunkt erneut ausführen. "
+            "einem späteren Zeitpunkt frei (siehe Meldung auf der Seite, derzeit 48 Stunden "
+            "vor Kursbeginn auf die Minute). Bot zum Freischaltzeitpunkt erneut ausführen. "
             "Screenshot: aifitness_booking_too_early.png"
         )
 
